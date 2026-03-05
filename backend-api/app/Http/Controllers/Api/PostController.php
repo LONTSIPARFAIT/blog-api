@@ -47,7 +47,7 @@ class PostController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Pt creer avec success',
+            'message' => 'Pot creer avec success',
             'posts' => $post
         ], 201);
     }
