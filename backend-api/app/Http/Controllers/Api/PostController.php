@@ -41,13 +41,13 @@ class PostController extends Controller
         // la creation en base de données
         $post = Post::create([
             'title' => $request->title,
-            'slug' => Str::slug('title'),
+            'slug' => Str::slug($request->title), 
             'content' => $request->content,
             'image_path' => $imagePath,
         ]);
 
         return response()->json([
-            'message' => 'Post creer avec success',
+            'message' => 'Pot creer avec success',
             'posts' => $post
         ], 201);
     }
