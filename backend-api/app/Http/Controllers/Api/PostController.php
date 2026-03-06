@@ -34,16 +34,16 @@ class PostController extends Controller
         // traitement de l'image
         if($request->hasFile('image')) {
             // on stoke dans le dossier 'posts' du disque 'public'
-            // laravel genere un nom unique automatiquement 
+            // laravel genere un nom unique automatiquement
             $imagePath = $request->file('image')->store('posts', 'public');
         }
 
         // la creation en base de données
         $post = Post::create([
             'title' => $request->title,
-            'slug' => Str::slug($request->title), 
+            'slug' => Str::slug($request->title),
             'content' => $request->content,
-            'image_path' => $imagePath,
+            'image_path' => $imagePah,
         ]);
 
         return response()->json([
